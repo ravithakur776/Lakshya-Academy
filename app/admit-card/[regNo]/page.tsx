@@ -64,7 +64,7 @@ export default function PublicAdmitCardPage({
             school: data.school || "Not specified",
             city: data.city || "Mathura",
             status: data.status || "CONFIRMED",
-            examDate: data.exam_date || "25 October 2026 (Sunday)",
+            examDate: data.exam_date || "22 November 2026 (Sunday)",
             examCenter: data.exam_center || "Lakshya Academy Campus, 190/2, Krishna Nagar, Mathura",
             reportingTime: "10:00 AM (Gate closes at 10:15 AM)",
             examTiming: "10:30 AM – 12:00 PM (1.5 Hours)",
@@ -103,7 +103,7 @@ export default function PublicAdmitCardPage({
           school: "Lakshya Partner School",
           city: "Mathura",
           status: "CONFIRMED",
-          examDate: "25 October 2026 (Sunday)",
+          examDate: "22 November 2026 (Sunday)",
           examCenter: "Lakshya Academy Campus, 190/2, Krishna Nagar, Mathura",
           reportingTime: "10:00 AM (Gate closes at 10:15 AM)",
           examTiming: "10:30 AM – 12:00 PM (1.5 Hours)",
@@ -402,7 +402,7 @@ export default function PublicAdmitCardPage({
               <div>
                 <p className="text-[10px] font-bold text-gray-500 uppercase">Exam Date</p>
                 <p className="text-sm font-black text-[#0F7A3C] mt-0.5 flex items-center gap-1.5">
-                  <span>{candidate.examDate || "25 October 2026 (Sunday)"}</span>
+                  <span>{candidate.examDate || "22 November 2026 (Sunday)"}</span>
                 </p>
               </div>
 

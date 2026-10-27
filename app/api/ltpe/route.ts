@@ -34,7 +34,7 @@ export async function GET() {
           school: row.school || "Not specified",
           city: row.city || "Mathura",
           gender: row.gender || "N/A",
-          examDate: row.exam_date || "25 October 2026",
+          examDate: row.exam_date || "22 November 2026",
           examCenter: row.exam_center || "Lakshya Academy Campus, Krishna Nagar, Mathura",
           status: row.status || "CONFIRMED",
           createdAt: row.created_at,
@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
       school: actualSchool || "Not specified",
       city: city || "Mathura",
       gender: gender || (actualStudentPhone ? `SP:${actualStudentPhone}` : "N/A"),
-      examDate: examDate || "25 October 2026",
+      examDate: examDate || "22 November 2026",
       createdAt: new Date().toISOString(),
       status: "CONFIRMED",
     };
@@ -142,7 +142,7 @@ export async function POST(request: NextRequest) {
       leadSource: "LTPE",
       status: "NEW",
       createdAt: new Date().toISOString(),
-      remarks: `LTPE Reg No: ${registrationNo}, Date: ${examDate || "25 October 2026"}${actualStudentPhone ? `, Student Mobile: ${actualStudentPhone}` : ""}`,
+      remarks: `LTPE Reg No: ${registrationNo}, Date: ${examDate || "22 November 2026"}${actualStudentPhone ? `, Student Mobile: ${actualStudentPhone}` : ""}`,
     });
 
     // 2. Direct Supabase Storage (Permanent)
@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
         school: actualSchool || null,
         city: city || "Mathura",
         gender: gender || (actualStudentPhone ? `SP:${actualStudentPhone}` : null),
-        exam_date: examDate || "25 October 2026",
+        exam_date: examDate || "22 November 2026",
         status: "CONFIRMED",
       };
 
@@ -190,7 +190,7 @@ export async function POST(request: NextRequest) {
           interested_course: "LTPE Exam 2026",
           lead_source: "LTPE",
           status: "NEW",
-          remarks: `LTPE Reg No: ${registrationNo}, Date: ${examDate || "25 October 2026"}${actualStudentPhone ? `, Student Mobile: ${actualStudentPhone}` : ""}`,
+          remarks: `LTPE Reg No: ${registrationNo}, Date: ${examDate || "22 November 2026"}${actualStudentPhone ? `, Student Mobile: ${actualStudentPhone}` : ""}`,
         },
       ]);
     } catch (sbErr) {
@@ -226,7 +226,7 @@ export async function POST(request: NextRequest) {
           interestedCourse: "LTPE Exam 2026",
           leadSource: "LTPE",
           status: "NEW",
-          remarks: `LTPE Reg No: ${registrationNo}, Date: ${examDate || "25 October 2026"}${actualStudentPhone ? `, Student Mobile: ${actualStudentPhone}` : ""}`,
+          remarks: `LTPE Reg No: ${registrationNo}, Date: ${examDate || "22 November 2026"}${actualStudentPhone ? `, Student Mobile: ${actualStudentPhone}` : ""}`,
         },
       });
       } catch (dbError) {
@@ -309,7 +309,7 @@ export async function PUT(request: NextRequest) {
         school: school || null,
         city: city || "Mathura",
         status: status || "CONFIRMED",
-        exam_date: examDate || "25 October 2026",
+        exam_date: examDate || "22 November 2026",
         updated_at: new Date().toISOString(),
       };
       if (studentPhone) {
@@ -346,7 +346,7 @@ export async function PUT(request: NextRequest) {
         school: school || memoryLtpeRegistrations[memIndex].school,
         city: city || memoryLtpeRegistrations[memIndex].city,
         status: status || memoryLtpeRegistrations[memIndex].status,
-        examDate: examDate || memoryLtpeRegistrations[memIndex].examDate || "25 October 2026",
+        examDate: examDate || memoryLtpeRegistrations[memIndex].examDate || "22 November 2026",
       };
     }
 

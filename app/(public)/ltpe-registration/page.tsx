@@ -8,10 +8,10 @@ import { LTPE_2026_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "LTPE 2026 — Lakshya Talent Promotional Exam 2026 | Register Online (Free Registration) & View Syllabus",
-  description: "Register for LTPE 2026 — Lakshya Academy's scholarship exam for Class 8, 9 & 10 students. 100% Free Registration. Win up to 100% scholarship. Exam Date: 25 October 2026. Download official syllabus.",
+  description: "Register for LTPE 2026 — Lakshya Academy's scholarship exam for Class 8, 9 & 10 students. 100% Free Registration. Win up to 100% scholarship. Exam Date: 22 November 2026. Download official syllabus.",
   openGraph: {
     title: "LTPE 2026 Scholarship Exam & Syllabus | Lakshya Academy Mathura",
-    description: "Win up to 100% scholarship for Class 8, 9 & 10 students. 100% Free Registration. Exam Date: 25 October 2026.",
+    description: "Win up to 100% scholarship for Class 8, 9 & 10 students. 100% Free Registration. Exam Date: 22 November 2026.",
   },
 };
 
@@ -48,7 +48,7 @@ export default function LtpePage() {
               <div className="grid grid-cols-3 gap-3 pt-2">
                 <div className="bg-white border border-emerald-100 rounded-2xl p-3.5 shadow-sm text-center">
                   <Calendar className="h-4 w-4 text-[#0F7A3C] mx-auto mb-1" />
-                  <p className="font-bold text-emerald-950 text-xs sm:text-sm">25 Oct 2026</p>
+                  <p className="font-bold text-emerald-950 text-xs sm:text-sm">22 Nov 2026</p>
                   <p className="text-[10px] text-emerald-800 font-semibold">Exam Date</p>
                 </div>
                 <div className="bg-white border border-emerald-100 rounded-2xl p-3.5 shadow-sm text-center">
@@ -120,7 +120,7 @@ export default function LtpePage() {
               Scholarship Tiers
             </span>
             <h2 className="font-heading text-3xl font-black text-emerald-950 mt-3">Up to 100% Fee Waiver</h2>
-            <p className="text-sm font-semibold text-emerald-800 mt-2">Awarded based on merit performance in LTPE 2026 on 25 October 2026.</p>
+            <p className="text-sm font-semibold text-emerald-800 mt-2">Awarded based on merit performance in LTPE 2026 on 22 November 2026.</p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">

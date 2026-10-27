@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS public.ltpe_registrations (
     city TEXT DEFAULT 'Mathura',
     gender TEXT,
     exam_center TEXT DEFAULT 'Lakshya Academy Campus, Krishna Nagar, Mathura',
-    exam_date TEXT DEFAULT '25 October 2026',
+    exam_date TEXT DEFAULT '22 November 2026',
     status TEXT DEFAULT 'CONFIRMED',
     score NUMERIC,
     rank INTEGER,

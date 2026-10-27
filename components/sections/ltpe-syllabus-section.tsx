@@ -109,7 +109,7 @@ export function LtpeSyllabusSection() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 mt-4 text-xs font-bold text-emerald-900">
             <span className="bg-emerald-100/80 px-3 py-1 rounded-full border border-emerald-200">
-              📅 Exam Date: 25 October 2026
+              📅 Exam Date: 22 November 2026
             </span>
             <span className="bg-amber-100 text-amber-950 px-3 py-1 rounded-full border border-amber-300">
               🎯 Classes 8, 9 & 10

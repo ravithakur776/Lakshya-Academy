@@ -415,7 +415,7 @@ export const faqCategories: FaqCategory[] = [
     faqs: [
       {
         q: "How can I register for the LTPE 2026 Scholarship Exam?",
-        a: "You can register online for free on our website under the LTPE tab. The exam takes place on 25 October 2026 offering up to 100% tuition fee waiver.",
+        a: "You can register online for free on our website under the LTPE tab. The exam takes place on 22 November 2026 offering up to 100% tuition fee waiver.",
       },
     ],
   },

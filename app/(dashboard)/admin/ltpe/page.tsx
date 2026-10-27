@@ -113,7 +113,7 @@ export default function LtpeAdminPage() {
             city: row.city || "Mathura",
             school: row.school || "",
             status: row.status || "CONFIRMED",
-            examDate: row.exam_date || "25 October 2026",
+            examDate: row.exam_date || "22 November 2026",
             examCenter: row.exam_center || "Lakshya Academy Campus, Krishna Nagar, Mathura",
             createdAt: row.created_at,
           }));
@@ -186,7 +186,7 @@ export default function LtpeAdminPage() {
       "Email": item.parentEmail || "",
       "School": item.school || "",
       "City": item.city || "Mathura",
-      "Exam Date": item.examDate || "25 October 2026",
+      "Exam Date": item.examDate || "22 November 2026",
       "Status": item.status || "CONFIRMED",
       "Registration Date": item.createdAt ? new Date(item.createdAt).toLocaleString() : "",
     }));
@@ -213,7 +213,7 @@ export default function LtpeAdminPage() {
           school: editingItem.school || null,
           city: editingItem.city || "Mathura",
           status: editingItem.status || "CONFIRMED",
-          exam_date: editingItem.examDate || "25 October 2026",
+          exam_date: editingItem.examDate || "22 November 2026",
           updated_at: new Date().toISOString(),
         };
         if (editingItem.studentPhone) {
@@ -411,7 +411,7 @@ export default function LtpeAdminPage() {
             <div class="field"><div class="label">Student Mobile No.</div><div class="value">${escapeHtml(item.studentPhone || "Not specified")}</div></div>
             <div class="field"><div class="label">School</div><div class="value">${escapeHtml(item.school || "Not specified")}</div></div>
             <div class="field"><div class="label">City / Town</div><div class="value">${escapeHtml(item.city || "Mathura")}</div></div>
-            <div class="field"><div class="label">Official Exam Date</div><div class="value">${escapeHtml(item.examDate || "25 October 2026 (Sunday)")}</div></div>
+            <div class="field"><div class="label">Official Exam Date</div><div class="value">${escapeHtml(item.examDate || "22 November 2026 (Sunday)")}</div></div>
             <div class="field"><div class="label">Reporting Time</div><div class="value">10:00 AM (Gate closes at 10:15 AM)</div></div>
             <div class="field"><div class="label">Exam Duration</div><div class="value">10:30 AM – 12:00 PM (1.5 Hours)</div></div>
             <div class="field"><div class="label">Exam Fee Status</div><div class="value">FREE (Registration Confirmed)</div></div>
@@ -467,7 +467,7 @@ export default function LtpeAdminPage() {
 
       <PageHeader
         title="LTPE 2026 Registrations"
-        description="Manage Lakshya Talent Promotional Exam 2026 (25 October 2026) candidates, edit details & issue hall tickets"
+        description="Manage Lakshya Talent Promotional Exam 2026 (22 November 2026) candidates, edit details & issue hall tickets"
         icon={ClipboardList}
         breadcrumbs={[{ label: "Admin" }, { label: "LTPE 2026" }]}
         actions={
@@ -877,7 +877,7 @@ export default function LtpeAdminPage() {
                   <p className="text-[10px] font-bold text-gray-500 uppercase">Official Exam Date</p>
                   <p className="font-black text-emerald-950 text-sm mt-0.5 flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-[#0F7A3C]" />
-                    {viewingItem.examDate || "25 October 2026"}
+                    {viewingItem.examDate || "22 November 2026"}
                   </p>
                 </div>
 
@@ -1129,7 +1129,7 @@ export default function LtpeAdminPage() {
                   </label>
                   <input
                     type="text"
-                    value={editingItem.examDate || "25 October 2026"}
+                    value={editingItem.examDate || "22 November 2026"}
                     onChange={(e) => setEditingItem({ ...editingItem, examDate: e.target.value })}
                     className="w-full bg-[#F4FAF6] border border-emerald-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-gray-900 focus:outline-none focus:border-[#0F7A3C] focus:bg-white"
                   />
