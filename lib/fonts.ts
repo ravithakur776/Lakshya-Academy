@@ -10,6 +10,8 @@ export const poppins = Poppins({
   variable: "--font-poppins",
   display: "swap",
   preload: true,
+  adjustFontFallback: false,
+  fallback: ["Poppins", "system-ui", "sans-serif"],
 });
 
 /**
@@ -22,6 +24,8 @@ export const inter = Inter({
   variable: "--font-inter",
   display: "swap",
   preload: true,
+  adjustFontFallback: false,
+  fallback: ["Inter", "system-ui", "sans-serif"],
 });
 
 /** Combined font variables for use in layout */

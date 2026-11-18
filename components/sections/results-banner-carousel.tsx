@@ -160,13 +160,17 @@ export function ResultsBannerCarousel({
             initial="enter"
             animate="center"
             exit="exit"
-            className="absolute inset-0 w-full h-full"
+            className={cn(
+              "absolute inset-0 w-full h-full",
+              currentSlide.bgColor || "bg-[#063b1e]"
+            )}
           >
             <Image
               src={currentSlide.image}
               alt={currentSlide.alt}
               fill
-              priority={currentIndex === 0}
+              priority
+              unoptimized
               sizes="100vw"
               className="w-full h-full object-contain"
               draggable={false}
@@ -188,11 +192,11 @@ export function ResultsBannerCarousel({
               className={cn(
                 "absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20",
                 "w-8 h-8 sm:w-11 sm:h-11 rounded-full",
-                "bg-white/85 hover:bg-white text-emerald-950",
-                "shadow-md sm:shadow-lg border border-emerald-100/60 backdrop-blur-sm",
+                "bg-white/95 hover:bg-white text-emerald-950",
+                "shadow-lg border border-black/10 backdrop-blur-sm",
                 "flex items-center justify-center transition-all duration-200",
                 "hover:scale-105 active:scale-95 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500",
-                "opacity-80 hover:opacity-100"
+                "opacity-90 hover:opacity-100"
               )}
             >
               <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6 text-emerald-950 stroke-[2.5]" />
@@ -209,11 +213,11 @@ export function ResultsBannerCarousel({
               className={cn(
                 "absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20",
                 "w-8 h-8 sm:w-11 sm:h-11 rounded-full",
-                "bg-white/85 hover:bg-white text-emerald-950",
-                "shadow-md sm:shadow-lg border border-emerald-100/60 backdrop-blur-sm",
+                "bg-white/95 hover:bg-white text-emerald-950",
+                "shadow-lg border border-black/10 backdrop-blur-sm",
                 "flex items-center justify-center transition-all duration-200",
                 "hover:scale-105 active:scale-95 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500",
-                "opacity-80 hover:opacity-100"
+                "opacity-90 hover:opacity-100"
               )}
             >
               <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6 text-emerald-950 stroke-[2.5]" />
@@ -224,7 +228,7 @@ export function ResultsBannerCarousel({
         {/* ── Pagination Dots ── */}
         {hasMultipleSlides && (
           <div
-            className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-black/25 backdrop-blur-xs"
+            className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/20"
             role="tablist"
             aria-label="Carousel pagination"
           >
