@@ -13,6 +13,92 @@ interface ResultsBannerCarouselProps {
   className?: string;
 }
 
+function CarouselArrow({
+  direction,
+  onClick,
+  className,
+  iconClassName,
+}: {
+  direction: "prev" | "next";
+  onClick: (e: React.MouseEvent) => void;
+  className?: string;
+  iconClassName?: string;
+}) {
+  const Icon = direction === "prev" ? ChevronLeft : ChevronRight;
+  const label = direction === "prev" ? "Previous result" : "Next result";
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={cn(
+        "rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer",
+        "focus:outline-none focus:ring-2 focus:ring-emerald-500",
+        className
+      )}
+    >
+      <Icon className={cn("text-emerald-950 stroke-[2.5]", iconClassName)} />
+    </button>
+  );
+}
+
+function PaginationDots({
+  slides,
+  currentIndex,
+  onSelect,
+  variant = "overlay",
+}: {
+  slides: ResultSlide[];
+  currentIndex: number;
+  onSelect: (index: number) => void;
+  variant?: "overlay" | "bar";
+}) {
+  const isBar = variant === "bar";
+
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full",
+        isBar
+          ? "bg-emerald-950/5 border border-emerald-950/10"
+          : "bg-black/40 backdrop-blur-sm border border-white/20"
+      )}
+      role="tablist"
+      aria-label="Carousel pagination"
+    >
+      {slides.map((slide, idx) => {
+        const isActive = idx === currentIndex;
+        return (
+          <button
+            key={slide.id}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            aria-label={`Go to slide ${idx + 1}: ${slide.title || slide.alt}`}
+            onClick={() => onSelect(idx)}
+            className={cn(
+              "transition-all duration-300 rounded-full cursor-pointer focus:outline-none focus:ring-1",
+              isBar ? "focus:ring-emerald-600" : "focus:ring-white",
+              isActive
+                ? cn(
+                    "w-6 sm:w-8 h-2 sm:h-2.5 shadow-xs",
+                    isBar ? "bg-[#0F7A3C]" : "bg-[#EAB308]"
+                  )
+                : cn(
+                    "w-2 sm:w-2.5 h-2 sm:h-2.5",
+                    isBar
+                      ? "bg-emerald-950/25 hover:bg-emerald-950/45"
+                      : "bg-white/60 hover:bg-white/90"
+                  )
+            )}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
 export function ResultsBannerCarousel({
   slides = resultSlides,
   autoPlayInterval = 5000,
@@ -178,82 +264,74 @@ export function ResultsBannerCarousel({
           </motion.div>
         </AnimatePresence>
 
-        {/* ── Navigation Arrows ── */}
+        {/* ── Desktop Overlay Navigation Arrows (hidden on mobile so banner image stays unobstructed) ── */}
         {hasMultipleSlides && (
           <>
-            {/* Left Arrow */}
-            <button
-              type="button"
+            <CarouselArrow
+              direction="prev"
               onClick={(e) => {
                 e.stopPropagation();
                 paginate(-1);
               }}
-              aria-label="Previous result"
-              className={cn(
-                "absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20",
-                "w-8 h-8 sm:w-11 sm:h-11 rounded-full",
-                "bg-white/95 hover:bg-white text-emerald-950",
-                "shadow-lg border border-black/10 backdrop-blur-sm",
-                "flex items-center justify-center transition-all duration-200",
-                "hover:scale-105 active:scale-95 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500",
-                "opacity-90 hover:opacity-100"
-              )}
-            >
-              <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6 text-emerald-950 stroke-[2.5]" />
-            </button>
-
-            {/* Right Arrow */}
-            <button
-              type="button"
+              className="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 lg:w-11 lg:h-11 bg-white/95 hover:bg-white shadow-lg border border-black/10 backdrop-blur-sm hover:scale-105 active:scale-95 opacity-90 hover:opacity-100"
+              iconClassName="w-5 h-5 lg:w-6 lg:h-6"
+            />
+            <CarouselArrow
+              direction="next"
               onClick={(e) => {
                 e.stopPropagation();
                 paginate(1);
               }}
-              aria-label="Next result"
-              className={cn(
-                "absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20",
-                "w-8 h-8 sm:w-11 sm:h-11 rounded-full",
-                "bg-white/95 hover:bg-white text-emerald-950",
-                "shadow-lg border border-black/10 backdrop-blur-sm",
-                "flex items-center justify-center transition-all duration-200",
-                "hover:scale-105 active:scale-95 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500",
-                "opacity-90 hover:opacity-100"
-              )}
-            >
-              <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6 text-emerald-950 stroke-[2.5]" />
-            </button>
+              className="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 lg:w-11 lg:h-11 bg-white/95 hover:bg-white shadow-lg border border-black/10 backdrop-blur-sm hover:scale-105 active:scale-95 opacity-90 hover:opacity-100"
+              iconClassName="w-5 h-5 lg:w-6 lg:h-6"
+            />
           </>
         )}
 
-        {/* ── Pagination Dots ── */}
+        {/* ── Desktop Overlay Pagination Dots ── */}
         {hasMultipleSlides && (
-          <div
-            className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/20"
-            role="tablist"
-            aria-label="Carousel pagination"
-          >
-            {slides.map((slide, idx) => {
-              const isActive = idx === currentIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Go to slide ${idx + 1}: ${slide.title || slide.alt}`}
-                  onClick={() => goToSlide(idx)}
-                  className={cn(
-                    "transition-all duration-300 rounded-full cursor-pointer focus:outline-none focus:ring-1 focus:ring-white",
-                    isActive
-                      ? "w-6 sm:w-8 h-2 sm:h-2.5 bg-[#EAB308] shadow-xs"
-                      : "w-2 sm:w-2.5 h-2 sm:h-2.5 bg-white/60 hover:bg-white/90"
-                  )}
-                />
-              );
-            })}
+          <div className="hidden md:block absolute bottom-3 lg:bottom-4 left-1/2 -translate-x-1/2 z-20">
+            <PaginationDots
+              slides={slides}
+              currentIndex={currentIndex}
+              onSelect={goToSlide}
+              variant="overlay"
+            />
           </div>
         )}
       </div>
+
+      {/* ── Mobile Bottom Controls Bar (placed below image for 100% clear view) ── */}
+      {hasMultipleSlides && (
+        <div className="flex md:hidden items-center justify-center gap-4 py-2.5 px-4 bg-[#F7FBF8] border-t border-emerald-950/10">
+          <CarouselArrow
+            direction="prev"
+            onClick={(e) => {
+              e.stopPropagation();
+              paginate(-1);
+            }}
+            className="w-8 h-8 bg-white hover:bg-emerald-50 border border-emerald-900/15 shadow-xs active:scale-95"
+            iconClassName="w-4 h-4 text-[#064E23]"
+          />
+
+          <PaginationDots
+            slides={slides}
+            currentIndex={currentIndex}
+            onSelect={goToSlide}
+            variant="bar"
+          />
+
+          <CarouselArrow
+            direction="next"
+            onClick={(e) => {
+              e.stopPropagation();
+              paginate(1);
+            }}
+            className="w-8 h-8 bg-white hover:bg-emerald-50 border border-emerald-900/15 shadow-xs active:scale-95"
+            iconClassName="w-4 h-4 text-[#064E23]"
+          />
+        </div>
+      )}
     </section>
   );
 }
